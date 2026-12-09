@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NavGo ITS — Aplikasi Navigasi Multi Tujuan</title>
+
+  <!-- Pustaka Peta OpenStreetMap (Leaflet) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Peta Layar Penuh -->
+  <div id="map"></div>
+
+  <!-- Panel Kontrol Mengambang di Kiri -->
+  <aside class="panel">
+    <div class="panel-header">
+      <div class="kicker">EC234303 - PROYEK 2</div>
+      <h1>Navigasi Multi Tujuan</h1>
+      <p class="desc">Klik 1 titik awal lalu minimal 2 titik tujuan di peta (atau klik di mana saja).</p>
+    </div>
+
+    <!-- Daftar Titik Terpilih -->
+    <div class="box">
+      <div class="box-title">
+        <span>Titik Terpilih</span>
+        <button id="btn-contoh" class="link-btn">Isi Contoh</button>
+      </div>
+      <div class="point-row">
+        <span class="badge start">Awal</span>
+        <span id="teks-awal" class="muted">Belum dipilih</span>
+      </div>
+      <div id="daftar-tujuan" class="dest-list"></div>
+    </div>
+
+    <!-- Tombol Aksi -->
+    <div class="btn-grid">
+      <button id="btn-urutan" class="btn" disabled>Sesuai Urutan</button>
+      <button id="btn-greedy" class="btn" disabled>Otomatis (Greedy)</button>
+      <button id="btn-bandingkan" class="btn primary" disabled>Bandingkan</button>
+      <button id="btn-reset" class="btn ghost">Reset</button>
+    </div>
+
+    <!-- Hasil Rute -->
+    <div class="box result-box">
+      <div class="result-head">
+        <span id="judul-hasil">Hasil Rute</span>
+        <strong id="total-jarak">- km</strong>
+      </div>
+
+      <div id="info-perbandingan" class="compare-info hidden"></div>
+      <div id="urutan-kunjungan" class="order-flow hidden"></div>
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Ruas</th>
+            <th class="num">Jarak (km)</th>
+          </tr>
+        </thead>
+        <tbody id="tabel-ruas">
+          <tr><td colspan="2" class="empty">Belum ada rute dijalankan.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </aside>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
